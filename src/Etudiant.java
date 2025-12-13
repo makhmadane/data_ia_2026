@@ -1,16 +1,23 @@
 public class Etudiant extends Personne {
     private String classe;
     private String filiere;
+    public static int compteur = 0;
 
     //constructeur avec args
     public Etudiant() {
+        compteur++;
+    }
 
+    @Override
+    public void pointer() {
+        System.out.println("Pointer pour avoir acces");
     }
 
     public Etudiant(String classe, String filiere, String nom, String prenom,int age) {
         super(nom,prenom,age); //constructeur de la classe mere
         this.classe = classe;
         this.filiere = filiere;
+        compteur++;
 
     }
 
@@ -37,9 +44,15 @@ public class Etudiant extends Personne {
     @Override
     public String toString() {
         return "Etudiant{" +
-                super.toString() +
                 "classe='" + classe + '\'' +
                 ", filiere='" + filiere + '\'' +
+                ", nom='" + nom + '\'' +
+                ", prenom='" + prenom + '\'' +
+                ", age=" + age +
                 '}';
+    }
+
+    public static int getCompteur() {
+        return compteur;
     }
 }

@@ -1,9 +1,9 @@
 public abstract class Personne {
 
     //Attributs
-    private  String nom;
-    private String prenom;
-    private int age;
+    protected   String nom;
+    protected String prenom;
+    protected int age;
 
     public String getNom() {
         return nom;
@@ -54,8 +54,6 @@ public abstract class Personne {
     }
 
     //heritage
-    public void pointer(){
-
-    }
+    public  abstract void pointer();
 
 }

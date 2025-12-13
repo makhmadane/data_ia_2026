@@ -13,13 +13,37 @@ public class Main {
         Personne p2 = new Personne("DIOUF","Awa",30);
         System.out.println(p2.toString());*/
 
-        Etudiant etudiant = new Etudiant();
-        etudiant.setNom("Michael");
-        etudiant.setPrenom("John");
-        etudiant.setAge(30);
-        etudiant.setFiliere("IA");
-        etudiant.setClasse("L3");
+        Etudiant etudiant = new Etudiant("IA","L3","Michael","John",30);
         System.out.println(etudiant.toString());
+
+
+        Etudiant etudiant2 = new Etudiant("IA","L3","Michael","John",30);
+        System.out.println(etudiant2.toString());
+
+        Personne etudiant3 = new Etudiant("IA","L3","Michael","John",30);
+        System.out.println(etudiant3.toString());
+
+        Enseignant enseignant = new Enseignant("IA","L3",40,"JAVA");
+        System.out.println(enseignant.toString());
+
+
+        System.out.println(Etudiant.compteur);
+        System.out.println(Etudiant.getCompteur());
+
+        Personne[] personnes = new Personne[3];
+
+        personnes[0] = etudiant;
+        personnes[1] = enseignant;
+        personnes[2] = etudiant2;
+
+        for (Personne p : personnes) {
+            if(p instanceof Etudiant) {
+                System.out.println(p.toString());
+            }
+
+        }
+
+
     }
 
 
