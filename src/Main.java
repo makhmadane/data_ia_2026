@@ -1,28 +1,31 @@
+import entity.Assurance;
+import repository.AssuranceNoSqlRepository;
+import repository.AssuranceRepository;
+import repository.Database;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.util.Scanner;
 
 
 public class Main {
     public static void main(String[] args) {
 
-        Database db = new Database();
-        Connection connection =db.getConnection();
+       AssuranceRepository assuranceRepository = new AssuranceRepository();
+       /*Assurance assurance = new Assurance("Iboud",200000);
+        assuranceRepository.insert(assurance);
+        Assurance assurance2 = new Assurance("Ndeye",200000);
+        assuranceRepository.insert(assurance2);*/
 
-        String sql = "insert into assurance (numero, nom, montant) " +
-                "values (?,?,?)";
 
-        try {
-           PreparedStatement result = connection.prepareStatement(sql);
-           result.setString(1,"ZZ45AD");
-           result.setString(2,"AWA DIOP");
-           result.setInt(3,1000000);
-           result.executeUpdate();
+        //assuranceRepository.deleteAssurance(2);
 
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+      /* Assurance assurance = assuranceRepository.getAssurance(1);
+       assurance.setNomClient("Moussa diouf");
+       assurance.setMontant(1000000);
+       assuranceRepository.updateAssurance(assurance);*/
+
+        assuranceRepository.findAll().forEach(System.out::println);
 
 
     }
